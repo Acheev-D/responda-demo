@@ -1,0 +1,73 @@
+# RESPONDA .gitignore
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+.venv/
+venv/
+env/
+pip-log.txt
+.pytest_cache/
+.mypy_cache/
+htmlcov/
+.coverage
+*.sqlite
+*.db
+
+# Uploaded patient files and external datasets (never commit)
+uploads/
+datasets/
+
+# ML model weights cache (auto-downloaded, do not commit)
+.torchxrayvision/
+torch_cache/
+*.pth
+*.pt
+
+# Node / Frontend (keep frontend/dist/ tracked for single-process Render deployment)
+node_modules/
+!frontend/dist/
+frontend/.vite/
+frontend/node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+*:Zone.Identifier
+
+# IDE
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+logs/
+
+# Docker
+*.override.yml
+
+# Test fixtures (images from restricted datasets — do NOT commit)
+backend/tests/fixtures/xrays/*.png
+backend/tests/fixtures/xrays/*.jpg
+backend/tests/fixtures/xrays/*.jpeg
+backend/tests/fixtures/xrays_extended/
+# Allow README and the 2 documented NIH ChestX-ray14 open-research sample X-rays
+!backend/tests/fixtures/xrays/README.md
+!backend/tests/fixtures/xrays/00000001_000.png
+!backend/tests/fixtures/xrays/00027426_000.png

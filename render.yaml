@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: responda-demo
+    runtime: python
+    plan: free
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: PYTHONPATH=backend python database/seed.py && uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.11"
+      - key: APP_ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        value: sqlite:///./responda.db
+      - key: UPLOAD_DIR
+        value: ./uploads
+      - key: FRONTEND_URL
+        value: https://responda-demo.onrender.com

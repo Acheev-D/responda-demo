@@ -1,0 +1,21 @@
+services:
+  responda:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_ENV=production
+      - SECRET_KEY=${SECRET_KEY:-change-me-in-production-32chars-minimum}
+      - FRONTEND_URL=http://localhost:8000
+      - DATABASE_URL=sqlite:////app/data/responda.db
+      - UPLOAD_DIR=/app/uploads
+      - EMERGENCY_NUMBER=112
+      - EMERGENCY_COUNTRY=India
+    volumes:
+      - responda_data:/app/data
+      - responda_uploads:/app/uploads
+    restart: unless-stopped
+
+volumes:
+  responda_data:
+  responda_uploads:

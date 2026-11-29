@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* RESPONDA Signature Design System */
+:root {
+  --bg-base:         #FFF4E9;
+  --surface:         #FFFFFF;
+  --border:          #E8DDD4;
+  --soft-blue-grey:  #EAE6FD;
+
+  --text-primary:    #25213F;
+  --text-secondary:  #524D6E;
+  --text-muted:      #7E7899;
+
+  --midnight-violet: #25213F;
+  --primary-blue:    #7765E8;
+  --lavender-soft:   #EAE6FD;
+  --coral-accent:    #FF796D;
+  --peach-soft:      #FFE5DA;
+  --sky-blue:        #A8D8F0;
+  --soft-blue:       #E6F4FC;
+  --teal-accent:     #A8D8F0;
+
+  --mindspace-bg:    #EAE6FD;
+  --mindspace-hl:    #7765E8;
+
+  --emergency:       #D92D20;
+  --priority:        #FF796D;
+  --manual-review:   #7765E8;
+  --routine:         #3B82F6;
+  --rejected:        #B42318;
+
+  --radius-card:     18px;
+  --radius-input:    12px;
+  --radius-chip:     999px;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply bg-bg-base text-text-primary;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans text-sm antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading font-semibold;
+    color: var(--midnight-violet);
+  }
+
+  @media (max-width: 640px) {
+    body { font-size: 1rem; }
+  }
+
+  button, a, [role="button"] {
+    min-height: 44px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary-blue);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  .font-heading { font-family: "Plus Jakarta Sans", Inter, ui-sans-serif, sans-serif; }
+  .font-mono    { font-family: "JetBrains Mono", ui-monospace, monospace; }
+
+  .bg-paper-grain {
+    background-image: radial-gradient(rgba(37, 33, 63, 0.045) 1px, transparent 0);
+    background-size: 22px 22px;
+  }
+
+  .shadow-card {
+    box-shadow: 0 1px 2px rgba(37,33,63,.04), 0 10px 28px rgba(37,33,63,.06);
+  }
+  .shadow-card-hover {
+    box-shadow: 0 8px 20px rgba(119,101,232,.14), 0 20px 38px rgba(37,33,63,.08);
+  }
+
+  .card-responda {
+    @apply bg-surface border border-border rounded-[18px] shadow-card transition-all duration-200;
+  }
+  .card-responda-hover:hover {
+    @apply shadow-card-hover -translate-y-0.5 border-[#7765E8]/45;
+  }
+}

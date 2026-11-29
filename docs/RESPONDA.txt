@@ -1,0 +1,1189 @@
+# RESPONDA — MASTER PROJECT REPORT & BUILD SPECIFICATION
+
+**Project:** RESPONDA  
+**Tagline:** Beyond Detection. Towards Connected Care.  
+**Core pitch:** RESPONDA knows when not to trust its own AI.  
+**Project type:** AI-assisted healthcare coordination platform  
+**Target:** 24-hour hackathon MVP, with a scalable post-hackathon roadmap  
+**Development environment:** Google Antigravity
+
+---
+
+# 1. PROJECT VISION
+
+RESPONDA is an AI-assisted healthcare coordination platform that helps patients submit respiratory symptoms, validates uploaded chest X-ray images, provides limited AI-generated information to clinicians, and connects clinical review with referrals and follow-up.
+
+RESPONDA does not diagnose patients, prescribe treatment, replace doctors, or independently determine clinical urgency.
+
+Its main differentiator is responsible AI:
+
+- It checks whether uploaded evidence is technically suitable.
+- It refuses to run inference on rejected images.
+- It communicates uncertainty and model limitations.
+- It never allows an AI score to reduce a patient's priority.
+- It keeps emergency guidance independent of AI.
+- It connects clinician review with patient-visible referral updates.
+
+**Product statement:**
+
+"RESPONDA doesn't simply analyse medical images. It helps organise reliable evidence, responsible clinical review and connected follow-up."
+
+# 2. PRODUCT PILLARS
+
+## Pillar 1 — Respiratory Care
+
+- Patient symptom submission.
+- Emergency warning-sign pathway.
+- Chest X-ray upload.
+- Technical image-quality validation.
+- AI-assisted X-ray analysis.
+- Model uncertainty and failure handling.
+- Clinician review.
+
+## Pillar 2 — Clinician Console
+
+- Prioritised case queue.
+- Patient-submitted symptoms.
+- Original uploaded image.
+- Image-quality status and reasons.
+- Clinician-only model scores.
+- AI limitations and uncertainty.
+- Review notes and priority override.
+- Referral creation.
+
+## Pillar 3 — MindSpace
+
+- Private mood check-ins.
+- Wellbeing history and trends.
+- Optional guided breathing or reflection activity.
+- Verified support resources.
+- PHQ-9 only if the team can implement a clinically reviewed crisis-response workflow.
+
+MindSpace is not a diagnostic or psychiatric service. It must not automatically affect respiratory case priority.
+
+## Pillar 4 — Connected Care
+
+- Patient Health Journey.
+- Clinical case timeline.
+- Clinician review updates.
+- Referral status tracking.
+- Follow-up history.
+- Patient-controlled sharing of wellness information.
+
+# 3. MVP PRIORITIES
+
+## MUST BUILD — Core hackathon submission
+
+1. Responsive application and navigation.
+2. Patient and clinician demo accounts.
+3. Consent screen.
+4. Symptom submission.
+5. Emergency override.
+6. X-ray upload.
+7. Technical image-quality gate.
+8. Actual TorchXRayVision inference on accepted images.
+9. Clinician-only AI results.
+10. Rule-based clinician priority queue.
+11. Clinician case review.
+12. Referral creation and status updates.
+13. Patient Health Journey.
+14. Server-side role and ownership checks.
+15. Working deployment and demonstration.
+
+## SHOULD BUILD — After the core journey works
+
+1. Mood check-in.
+2. MindSpace dashboard.
+3. Wellbeing trends.
+4. Second-language emergency guidance.
+5. Better audit history.
+6. Additional accessibility improvements.
+
+## COULD BUILD — Only if time remains
+
+1. Grad-CAM visualisation.
+2. PWA installation.
+3. Offline symptom form.
+4. Breathing Garden or Reflection Journey.
+5. Smart Referral Passport QR.
+6. Additional language support.
+
+## POST-HACKATHON
+
+- Real patient registration.
+- Clinical validation.
+- Model fine-tuning.
+- Hospital integrations.
+- Video consultations.
+- Clinical-grade triage.
+- Production deployment and regulatory review.
+
+**Scope rule:** Never start optional features while the core patient-to-clinician-to-referral journey is incomplete.
+
+# 4. USER ROLES
+
+## Patient
+
+Can:
+- View their dashboard.
+- Read consent and privacy information.
+- Submit symptoms.
+- Receive emergency guidance.
+- Upload an X-ray.
+- View their own submission status.
+- View clinician updates and referrals.
+- Manage private MindSpace entries.
+- Choose whether to share wellness information.
+
+Cannot:
+- View other patients' records.
+- View clinician-only AI scores.
+- Modify clinician decisions.
+- Access other users' private images.
+
+## Clinician
+
+Can:
+- View authorised cases.
+- Review symptoms.
+- View original X-rays.
+- View technical quality results.
+- View AI outputs and limitations.
+- Add review notes.
+- Override case priority with a recorded reason.
+- Create and update referrals.
+
+Cannot:
+- Access unrelated patient records.
+- Automatically access private MindSpace data.
+- Modify model outputs as if they were original predictions.
+
+## Administrator
+
+For the hackathon, administrator functions should be limited to application configuration, demo management and technical monitoring. Administrator status must not automatically grant unrestricted clinical access.
+
+# 5. PATIENT JOURNEY
+
+1. Patient opens RESPONDA.
+2. Patient signs in using a seeded demonstration account.
+3. Patient reads and accepts the relevant consent.
+4. Patient starts a respiratory health check.
+5. Emergency questions are presented first.
+6. If a serious warning sign is selected, the emergency screen appears immediately.
+7. Otherwise, the patient completes the symptom form.
+8. Patient may upload a chest X-ray.
+9. The technical quality gate validates the file.
+10. Accepted images are sent for model inference.
+11. Rejected or uncertain images go to manual review or re-upload.
+12. The clinician receives the case in the queue.
+13. The clinician reviews the evidence and makes the decision.
+14. The clinician may create a referral.
+15. The patient sees the referral update in their Health Journey.
+
+**Important:** Emergency guidance must not depend on successful authentication, image upload, AI inference or backend availability.
+
+# 6. RESPIRATORY MODULE
+
+## 6.1 Symptom form
+
+Suggested fields:
+
+- Age group: Under 18, 18–39, 40–64, 65+.
+- Cough: Yes / No.
+- Fever: Yes / No.
+- Chest discomfort: Yes / No.
+- Breathing difficulty: None / Mild / Severe.
+- Duration of symptoms.
+- Optional relevant medical history.
+
+Ask serious warning-sign questions before optional details.
+
+## 6.2 Emergency override
+
+Draft warning signs requiring review by a qualified clinician:
+
+- Severe difficulty breathing.
+- Inability to speak in full sentences because of breathing difficulty.
+- Blue or grey lips or face.
+- Severe or persistent chest pain.
+- Confusion or difficulty waking.
+- Coughing up blood.
+
+Behaviour:
+
+- Show the emergency screen immediately.
+- Provide verified emergency contact information for the target country.
+- Do not wait for the server or AI.
+- Never allow a low AI score to cancel emergency guidance.
+- Record the emergency event only where valid consent and the application's permitted data-handling rules allow it.
+
+All clinical warning-sign wording and escalation rules must be reviewed before any real-world use.
+
+## 6.3 X-ray upload
+
+Accept:
+- JPG
+- JPEG
+- PNG
+
+Initial demonstration file limit: 10 MB.
+
+Requirements:
+
+- Decode the image rather than trusting its extension.
+- Validate MIME type and file signature.
+- Reject corrupt or unsupported files.
+- Generate a random storage filename.
+- Strip unnecessary metadata.
+- Keep uploaded files private.
+- Prevent direct public access.
+- Record file size, format and upload timestamp.
+
+Do not accept arbitrary file formats or execute uploaded content.
+
+## 6.4 Technical image-quality gate
+
+These are engineering checks, not clinically validated X-ray quality assessments.
+
+| Check | Initial behaviour |
+|---|---|
+| File integrity | Reject if decoding fails |
+| Resolution | Flag images below the configured minimum |
+| Colour | Flag unexpected channel characteristics |
+| Brightness | Flag extreme values for review |
+| Contrast | Flag unusually low contrast |
+| Blur | Flag possible excessive blur |
+| Orientation | Ask the user to confirm the intended view |
+| Image type | Use a validated classifier only if available |
+
+Quality statuses:
+
+- ACCEPTED: permitted to proceed to inference.
+- REVIEW_REQUIRED: image retained for clinician assessment; no patient-facing AI output.
+- REJECTED: inference prohibited; explain why and allow retry.
+
+Any numerical thresholds must be documented as experimental settings and tuned on a representative image set.
+
+A simple colour or resolution heuristic must never be described as proof that an image is a chest X-ray.
+
+## 6.5 AI model
+
+Primary candidate:
+
+TorchXRayVision DenseNet-121:
+`densenet121-res224-all`
+
+Use one model for the hackathon. Do not install several competing models without a clear reason.
+
+Implementation requirements:
+
+- Load the model once during backend startup.
+- Pre-download and cache weights before the demonstration.
+- Use the model's expected grayscale input and preprocessing.
+- Preserve model and preprocessing version information.
+- Return actual inference results.
+- Handle model-loading and inference failures.
+- Keep all raw model scores away from patient-facing screens.
+
+Potential clinician-facing findings include supported outputs such as:
+
+- Pneumonia.
+- Consolidation.
+- Infiltration.
+- Pneumothorax.
+- Edema.
+- Effusion.
+- Atelectasis.
+- Cardiomegaly.
+- Lung Opacity.
+
+Confirm the exact available output names from the loaded model rather than hardcoding unsupported labels.
+
+**Score interpretation:**
+
+- Display values as model scores.
+- Do not label them as disease probabilities.
+- Do not claim that 0.5 means a 50% chance of disease.
+- Do not use the score as a clinical diagnosis.
+- Do not use the score to assign or reduce queue priority.
+- A low score must never be used to reassure a patient.
+
+The selected model does not provide every possible disease finding. In particular, do not claim TB or COVID-19 detection unless a separately validated model supports it.
+
+## 6.6 Uncertainty and failure handling
+
+The system must distinguish:
+
+- Analysis completed.
+- Requires professional review.
+- Image quality insufficient.
+- Model unavailable.
+- Analysis failed.
+- Analysis not applicable.
+
+If the optional stability test is implemented, it must be described as a robustness check, not proof of correctness.
+
+When model output is unstable or processing fails:
+- Withhold scores where appropriate.
+- Preserve the original image for authorised review.
+- Route the case to manual assessment.
+- Show a clear error or uncertainty state.
+
+## 6.7 Explainability
+
+Grad-CAM may be added as an optional clinician feature.
+
+If implemented:
+- Display the original image beside the overlay.
+- State which model output is being visualised.
+- Label it as an approximate model-influence visualisation.
+- Never call highlighted regions confirmed disease locations.
+- Do not let Grad-CAM independently determine clinical decisions.
+
+# 7. CLINICAL PRIORITY ENGINE
+
+The queue is controlled by explicit rules, not AI scores.
+
+Proposed draft tiers:
+
+1. EMERGENCY — a configured emergency warning sign is present.
+2. PRIORITY REVIEW — a draft symptom-based rule matches.
+3. MANUAL REVIEW — image quality is uncertain, analysis failed, model unavailable or patient is under 18.
+4. ROUTINE — no configured priority rule matched.
+
+Example draft triggers from the supplied hackathon report:
+- Mild breathing difficulty.
+- Cough lasting 14 days or more.
+- Fever in the 65+ age group.
+
+These triggers are not approved clinical guidelines. A qualified clinician must review them before any real-world use.
+
+Rules:
+
+- The highest matching tier wins.
+- Within a tier, older cases appear first.
+- Every case displays the reason for its tier.
+- AI scores cannot reduce a tier.
+- Clinician overrides require a written reason.
+- Every override is recorded in the audit log.
+- "Routine" means no configured rule matched; it does not mean healthy.
+
+# 8. DOCTOR / CLINICIAN CONSOLE
+
+Design a professional, information-rich workspace.
+
+## Dashboard
+
+Show:
+- Total assigned cases.
+- Emergency cases.
+- Priority review cases.
+- Manual review cases.
+- Routine cases.
+- Pending referrals.
+- Recent case activity.
+
+## Case queue
+
+Each row/card should display:
+- Case reference.
+- Patient identifier or permitted display name.
+- Age group.
+- Submission time.
+- Priority tier.
+- Priority reasons.
+- Image status.
+- AI status.
+- Review status.
+
+## Case detail
+
+Sections:
+
+1. Patient-submitted symptoms.
+2. Emergency flags.
+3. Original uploaded X-ray.
+4. Technical image-quality checks.
+5. Model name and version.
+6. Clinician-only model outputs.
+7. Model limitations and uncertainty.
+8. Optional Grad-CAM.
+9. Clinician notes.
+10. Priority override.
+11. Referral action.
+12. Audit history.
+
+No action should appear successful unless the backend confirms it.
+
+# 9. MINDSPACE
+
+MindSpace is a separate, privacy-first wellbeing module.
+
+## MVP
+
+- Mood check-in.
+- Optional private note.
+- Mood history.
+- Simple trend visualisation.
+- Support and wellbeing resources.
+
+## Optional PHQ-9
+
+Only implement PHQ-9 if:
+- The exact instrument and permitted reproduction terms are verified.
+- The wording and translations are appropriate.
+- Scoring is implemented correctly.
+- A qualified person reviews the crisis workflow.
+- The application clearly explains that results are screening information, not diagnosis.
+- The application never implies that someone is monitoring the responses in real time.
+
+Any response indicating possible self-harm must trigger a carefully reviewed safety pathway. Do not deploy an unreviewed crisis-screening feature.
+
+## Privacy
+
+- MindSpace data is private by default.
+- It does not influence respiratory priority.
+- Clinicians cannot automatically see it.
+- Sharing must be a separate, explicit user choice.
+- Keep wellness and respiratory permissions separate.
+
+# 10. CONNECTED CARE AND HEALTH JOURNEY
+
+Create a patient-visible timeline containing only recorded events.
+
+Possible events:
+- Symptom check-in.
+- X-ray upload.
+- Image-quality result.
+- Analysis status.
+- Clinician review.
+- Referral creation.
+- Referral status update.
+- Mood check-in.
+
+Referral statuses:
+
+- Submitted.
+- Under review.
+- Referred.
+- Appointment scheduled.
+- Completed.
+- Closed.
+
+Each update records:
+- Referral ID.
+- Status.
+- Author.
+- Timestamp.
+- Optional explanation.
+
+The patient sees only information they are authorised to access.
+
+Do not infer diagnoses, future health risks or causal relationships from timeline events.
+
+# 11. TECHNICAL ARCHITECTURE
+
+## Recommended hackathon stack
+
+Frontend:
+- React.
+- Vite.
+- TypeScript.
+- Tailwind CSS.
+- shadcn/ui.
+- Motion for React.
+- Lucide icons.
+- Recharts.
+
+Backend:
+- Python.
+- FastAPI.
+- Pydantic.
+- PyTorch.
+- TorchXRayVision.
+- OpenCV.
+- NumPy.
+- Pillow.
+- scikit-learn only where an evaluated component genuinely requires it.
+
+Hackathon database:
+- SQLite with SQLModel or SQLAlchemy.
+- Private local or persistent-volume image storage.
+
+Post-hackathon database and storage:
+- Supabase PostgreSQL.
+- Supabase Auth.
+- Supabase private Storage.
+- Row Level Security.
+
+Deployment:
+- One container for the hackathon if the host supports the model's memory requirements.
+- Keep a tested local laptop backup.
+- Confirm disk persistence, memory, request timeout and model-loading behaviour.
+
+Do not introduce Next.js, multiple microservices, Redis, Kubernetes or a message queue unless a real requirement justifies the added complexity.
+
+The frontend and backend must communicate through documented REST endpoints.
+
+## Authentication decision
+
+For the hackathon:
+- Seeded patient and clinician demo accounts.
+- Secure session handling.
+- Server-side role verification.
+- No hardcoded production secrets.
+
+For a longer-lived product:
+- Use Supabase Auth.
+- Verify issued tokens on the backend.
+- Use database Row Level Security.
+- Do not build a second password database.
+
+# 12. DATABASE DESIGN
+
+Use UUIDs for record identifiers and timestamps for important events.
+
+Core tables:
+
+**users**
+- id
+- auth_user_id
+- display_name
+- email
+- role
+- created_at
+
+**consents**
+- id
+- patient_id
+- scope
+- consent_status
+- granted_at
+- revoked_at
+
+**cases**
+- id
+- patient_id
+- assigned_clinician_id
+- symptoms
+- emergency_flags
+- priority_tier
+- priority_reasons
+- case_status
+- created_at
+
+**images**
+- id
+- case_id
+- storage_path
+- file_type
+- file_size
+- quality_status
+- quality_reasons
+- uploaded_at
+
+**analyses**
+- id
+- image_id
+- model_name
+- model_version
+- preprocessing_version
+- scores
+- stability_status
+- analysis_state
+- created_at
+
+**reviews**
+- id
+- case_id
+- clinician_id
+- review_notes
+- priority_override
+- override_reason
+- reviewed_at
+
+**referrals**
+- id
+- case_id
+- created_by
+- status
+- destination
+- appointment_at
+- created_at
+- updated_at
+
+**referral_events**
+- id
+- referral_id
+- status
+- actor_id
+- event_time
+
+**wellness_entries**
+- id
+- patient_id
+- entry_type
+- answers
+- score
+- shared
+- created_at
+
+**audit_logs**
+- id
+- actor_id
+- action
+- resource_type
+- resource_id
+- timestamp
+
+Do not store uploaded image binaries in ordinary relational database fields.
+
+# 13. API CONTRACT
+
+Prefix: `/api/v1`
+
+Health:
+- GET `/health`
+
+Authentication:
+- POST `/auth/login`
+- POST `/auth/logout`
+- GET `/users/me`
+
+Consent:
+- POST `/consents`
+- GET `/consents`
+- PATCH `/consents/{id}`
+
+Cases:
+- POST `/cases`
+- GET `/cases`
+- GET `/cases/{id}`
+
+Images:
+- POST `/cases/{id}/image`
+- GET `/images/{id}`
+- POST `/images/{id}/analyse`
+
+Clinician:
+- GET `/doctor/queue`
+- GET `/doctor/cases/{id}`
+- POST `/cases/{id}/review`
+
+Referrals:
+- POST `/cases/{id}/referrals`
+- PATCH `/referrals/{id}`
+- GET `/referrals/{id}`
+
+Wellness:
+- POST `/wellness`
+- GET `/wellness`
+- GET `/wellness/history`
+
+Health Journey:
+- GET `/journey`
+
+Every protected endpoint must check:
+- Valid authentication.
+- User role.
+- Resource ownership.
+- Assigned-clinician permissions.
+- Consent and sharing permissions where relevant.
+
+The browser must not be able to bypass the image-quality gate or directly invoke inference on a rejected image.
+
+# 14. SECURITY AND PRIVACY REQUIREMENTS
+
+Implement:
+
+- Server-side authentication verification.
+- Role-based access control.
+- Case ownership checks.
+- Private image storage.
+- Upload validation.
+- File size limits.
+- Random storage names.
+- Safe error responses.
+- Environment-based secrets.
+- Audit logs.
+- Consent and revocation handling.
+- Separate wellness and respiratory permissions.
+- Secure session handling.
+- HTTPS in deployment.
+
+Never:
+- Expose service-role keys.
+- Put private credentials in frontend code.
+- Publish uploaded patient images.
+- Trust a frontend-only role check.
+- Give administrators unrestricted clinical access by default.
+- Allow one patient to access another patient's records.
+
+Mandatory privacy tests:
+- Patient A cannot access Patient B's case.
+- Patient cannot access clinician-only scores.
+- Unassigned clinicians cannot access restricted cases.
+- Wellness records remain private unless sharing is authorised.
+- Revoked consent blocks subsequent access according to the documented consent policy.
+
+# 15. USER INTERFACE AND DESIGN SYSTEM
+
+Design RESPONDA as a premium international health-tech product.
+
+Visual direction:
+- Clean light theme.
+- White and soft blue-grey backgrounds.
+- Deep navy typography.
+- Blue and teal accents.
+- Consistent spacing.
+- Rounded cards.
+- Subtle shadows.
+- Clear typography hierarchy.
+- Carefully designed charts and timelines.
+- Smooth but restrained animation.
+
+Avoid:
+- Generic AI-template appearance.
+- Excessive gradients.
+- Too many cards.
+- Empty sections.
+- Misaligned content.
+- Hidden navigation.
+- Dead buttons.
+- Unreadable text.
+- Unnecessary dark mode.
+
+## Main navigation
+
+Patient:
+- Overview.
+- Respiratory Care.
+- MindSpace.
+- Health Journey.
+- Referrals.
+- Profile.
+
+Clinician:
+- Overview.
+- Case Queue.
+- Reviews.
+- Referrals.
+- Activity.
+
+## Module visual identity
+
+Respiratory Care:
+Clinical, clear and evidence-focused.
+
+MindSpace:
+Calm, welcoming and private.
+
+Health Journey:
+Timeline-oriented and easy to understand.
+
+Clinician Console:
+Professional, efficient and information-rich.
+
+## Interaction requirements
+
+- Responsive mobile, tablet and desktop layouts.
+- Loading skeletons.
+- Empty states.
+- Error states.
+- Success confirmations.
+- Form validation.
+- Keyboard navigation.
+- Accessible labels and contrast.
+- Reduced-motion support.
+- No fake buttons or placeholder actions.
+
+# 16. PROJECT DIRECTORY
+
+Create a maintainable project structure:
+
+RESPONDA/
+  frontend/
+    src/
+      app/
+      components/
+      features/
+        respiratory/
+        clinician/
+        mindspace/
+        referrals/
+        health-journey/
+      hooks/
+      lib/
+      types/
+  backend/
+    app/
+      api/
+      core/
+      models/
+      schemas/
+      services/
+      ai/
+      main.py
+    tests/
+  database/
+    migrations/
+    seed.py
+  docs/
+    architecture.md
+    database.md
+    api.md
+    model_research.md
+    security.md
+    testing.md
+    deployment.md
+    implementation_plan.md
+  README.md
+  Dockerfile
+  docker-compose.yml
+
+Do not create unnecessary folders or files merely to match this diagram. Adapt the structure to the actual implementation.
+
+# 17. TESTING AND ACCEPTANCE CRITERIA
+
+## Patient workflow
+- Patient can log in.
+- Patient can read and accept consent.
+- Patient can submit symptoms.
+- Emergency guidance appears without waiting for AI.
+- Patient can upload a valid image.
+- Invalid uploads are rejected.
+- Patient can see their submission and referral status.
+
+## AI workflow
+- Model loads successfully.
+- Model weights are available before the demo.
+- Preprocessing follows model requirements.
+- Accepted images produce actual inference.
+- Rejected images never reach inference.
+- Scores are clinician-only.
+- Model failure results in manual review.
+- Output limitations are visible.
+
+## Clinician workflow
+- Clinician can access authorised cases.
+- Queue priority follows documented rules.
+- Clinician can review a case.
+- Clinician can record notes.
+- Priority override requires a reason.
+- Referral creation works.
+- Patient sees the referral update.
+
+## Security
+- Cross-patient access is blocked.
+- Patient cannot access clinician routes or scores.
+- Unassigned clinician access is blocked.
+- Private images cannot be accessed publicly.
+- Consent permissions are enforced.
+- Secrets are not committed to GitHub.
+
+## Frontend
+- All navigation works.
+- All forms validate.
+- Loading, empty and error states work.
+- Mobile layout works.
+- No broken links or dead buttons.
+
+Never report a test as passed unless it was actually executed.
+
+# 18. 24-HOUR HACKATHON EXECUTION PLAN
+
+**Hours 0–2: Foundation**
+- Inspect the workspace.
+- Confirm team roles.
+- Freeze API contracts.
+- Set up frontend and backend.
+- Load the model locally.
+- Create the database.
+
+**Hours 2–5: Emergency and symptoms**
+- Build symptom form.
+- Implement emergency override.
+- Implement server-side priority rules.
+- Test the emergency journey.
+
+**Hours 5–8: Upload and deployment**
+- Build image upload.
+- Implement technical validation.
+- Configure private storage.
+- Deploy the first application version.
+
+**Hours 8–11: AI and clinician queue**
+- Integrate actual model inference.
+- Implement analysis states.
+- Build clinician queue.
+- Connect patient cases to the clinician.
+
+**Hours 11–14: Complete clinical loop**
+- Build case review.
+- Add priority override.
+- Add referrals.
+- Add patient Health Journey.
+- Verify the complete journey end to end.
+
+**Hours 14–17: MindSpace and access control**
+- Add mood check-in.
+- Implement privacy permissions.
+- Test access restrictions.
+- Improve error handling.
+
+**Hours 17–19: Optional improvements**
+- Add Grad-CAM only if the core product works.
+- Polish UI.
+- Improve responsive design.
+
+**Hours 19–21: Freeze and test**
+- Execute acceptance tests.
+- Fix critical failures.
+- Freeze new features.
+- Verify deployed application.
+
+**Hours 21–24: Presentation**
+- Rehearse the demo.
+- Prepare slides.
+- Record a backup demo.
+- Test laptop deployment.
+- Prepare answers to judge questions.
+
+# 19. TEAM RESPONSIBILITIES
+
+For three people:
+
+**Member A — AI and image processing**
+- Model loading.
+- Preprocessing.
+- Inference.
+- Image-quality validation.
+- Optional explainability.
+- AI tests.
+
+**Member B — Backend and security**
+- API.
+- Database.
+- Authentication.
+- Consent.
+- Priority engine.
+- Referrals.
+- Access-control tests.
+- Deployment.
+
+**Member C — Frontend and product**
+- Design system.
+- Patient dashboard.
+- Symptom flow.
+- Clinician console.
+- MindSpace.
+- Health Journey.
+- Presentation and demo.
+
+For two people:
+- Member A: backend, AI and database.
+- Member B: frontend, product design and presentation.
+
+# 20. DEMONSTRATION PLAN
+
+Use fictional patient identities and permitted sample images only.
+
+**Demo 1 — Emergency override**
+
+A fictional patient selects a serious warning sign.
+
+Show:
+- Immediate emergency guidance.
+- No dependency on X-ray upload.
+- No AI inference.
+- Clear next step.
+
+**Demo 2 — Poor evidence**
+
+Upload a cat photograph or unsuitable image.
+
+Show:
+- Quality validation.
+- Clear rejection reason.
+- No model scores.
+- Re-upload or manual-review option.
+
+**Demo 3 — Accepted X-ray**
+
+Upload a permitted sample X-ray that passes the technical gate.
+
+Show:
+- Actual inference.
+- Model output and limitations.
+- Clinician-only scores.
+- Case in clinician queue.
+
+**Demo 4 — Connected care**
+
+Clinician reviews the fictional case and creates a referral.
+
+Show:
+- Review status.
+- Referral creation.
+- Patient-visible status update.
+- Health Journey timeline.
+
+**Demo 5 — MindSpace**
+
+Show:
+- Mood check-in.
+- Private wellbeing history.
+- Clear non-diagnostic wording.
+
+# 21. PRESENTATION STRUCTURE
+
+Prepare an eight-slide presentation:
+
+1. RESPONDA — Beyond Detection. Towards Connected Care.
+2. The problem: disconnected patient evidence and follow-up.
+3. The solution: one connected patient-to-clinician journey.
+4. System architecture and workflow.
+5. Responsible AI: evidence gate, uncertainty and emergency override.
+6. Clinician Console and Connected Care.
+7. Live demonstration and measured technical results.
+8. Impact, limitations and future roadmap.
+
+Three-minute pitch:
+
+- 0:00–0:25 — Problem.
+- 0:25–1:00 — RESPONDA workflow.
+- 1:00–1:40 — Emergency override and evidence gate.
+- 1:40–2:15 — Clinician review and referral.
+- 2:15–2:40 — MindSpace and Health Journey.
+- 2:40–3:00 — Impact and responsible AI.
+
+# 22. RISKS AND MITIGATION
+
+| Risk | Mitigation |
+|---|---|
+| Misleading AI results | Clinician-only outputs, limitations and uncertainty |
+| Invalid images | Technical gate and manual review |
+| Incorrect priority rules | Clearly labelled draft rules and clinician review |
+| Model download failure | Pre-download weights and maintain local backup |
+| Deployment memory limit | Benchmark model loading and inference before deployment |
+| Integration delays | Freeze API contracts early |
+| Scope overrun | Must-first development |
+| Privacy failure | Server-side permissions and security tests |
+| Crisis-screening risk | Defer unless reviewed safety workflow exists |
+| Demo internet failure | Local backup and recorded demonstration |
+
+# 23. IMPORTANT DEVELOPMENT RULES FOR GOOGLE ANTIGRAVITY
+
+You are the lead full-stack engineer helping build RESPONDA.
+
+Follow these instructions throughout development:
+
+1. Inspect the existing workspace before creating or modifying files.
+2. Never overwrite working code without understanding its purpose.
+3. Never generate the entire project in one uncontrolled operation.
+4. Build one phase at a time.
+5. Before implementation, explain the proposed changes briefly.
+6. Create a task checklist for every phase.
+7. Keep frontend and backend API contracts consistent.
+8. Use actual database operations and actual model inference.
+9. Do not fabricate AI scores, patient records, authentication results or clinical decisions.
+10. Seeded fictional records are permitted for the demo, but label them as demonstration data.
+11. Use environment variables for credentials.
+12. Test every major workflow after implementation.
+13. Fix errors before moving to the next phase.
+14. Update project documentation after architectural changes.
+15. Do not remove working functionality during UI redesign.
+16. Never claim deployment or testing succeeded without verification.
+17. Keep the interface responsive and visually consistent.
+18. Do not make medical claims unsupported by the actual implementation.
+19. If a feature cannot safely be implemented in the available time, document the limitation and use the manual-review fallback.
+20. Prioritise a complete, reliable demonstration over feature count.
+
+# 24. IMPLEMENTATION PHASES
+
+Do not skip phases.
+
+**Phase 1 — Workspace inspection and foundation**
+- Inspect project files.
+- Research and document the selected model.
+- Create architecture and implementation documents.
+- Establish project structure.
+- Set up frontend and backend.
+- Build design system and landing page.
+- Implement backend health endpoint.
+
+**Phase 2 — Database and authentication**
+- Configure demo users.
+- Implement roles.
+- Create database models.
+- Add consent handling.
+- Add protected routes.
+- Test permissions.
+
+**Phase 3 — Patient respiratory flow**
+- Patient dashboard.
+- Symptom form.
+- Emergency override.
+- Case creation.
+- Image upload.
+
+**Phase 4 — AI pipeline**
+- Image-quality gate.
+- Model integration.
+- Real inference.
+- Analysis states.
+- Failure handling.
+
+**Phase 5 — Clinician Console**
+- Case queue.
+- Case detail.
+- Clinician-only results.
+- Review notes.
+- Priority override.
+- Audit history.
+
+**Phase 6 — Referrals and Connected Care**
+- Referral creation.
+- Status updates.
+- Patient timeline.
+- Health Journey.
+
+**Phase 7 — MindSpace**
+- Mood check-in.
+- Privacy settings.
+- Wellbeing history.
+- Optional reviewed screening workflow.
+
+**Phase 8 — Final integration**
+- End-to-end testing.
+- Security tests.
+- Mobile responsiveness.
+- Deployment.
+- Demo preparation.
+- Documentation.
+
+# 25. DEFINITION OF DONE
+
+The hackathon MVP is ready only when:
+
+- A patient can complete a respiratory submission.
+- Emergency guidance works independently of AI.
+- The image-quality gate works.
+- An accepted image reaches the actual model.
+- Model output is correctly labelled and clinician-only.
+- Failed or uncertain analysis reaches manual review.
+- A clinician can access and review an authorised case.
+- Priority is controlled by explicit rules.
+- A clinician can create a referral.
+- The patient can see the referral update.
+- The Health Journey displays recorded events.
+- Access-control tests pass.
+- The application works on mobile and desktop.
+- The deployed application has been tested.
+- The team can demonstrate the complete journey without fabricating results.
+
+**Final product principle:**
+
+RESPONDA should not attempt to prove that AI can replace clinical judgement. It should demonstrate how responsible AI, evidence validation, human oversight and connected follow-up can work together.
+
+**RESPONDA — Beyond Detection. Towards Connected Care.**
