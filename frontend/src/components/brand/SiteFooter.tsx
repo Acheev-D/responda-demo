@@ -19,9 +19,33 @@ export function SiteFooter({ compact = false }: SiteFooterProps) {
               From a breath to a better-informed decision.
             </span>
           </div>
-          <p className="text-[#EAE4FF]/85 text-center">
-            Umang Patel &amp; Acheev • VIT Bhopal University • 24-Hour Hackathon • © 2026 RESPONDA
-          </p>
+          <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[#EAE4FF]/85 text-center">
+            <span>
+              Umang Patel &amp; Acheev • VIT Bhopal University • 24-Hour Hackathon • © 2026 RESPONDA
+            </span>
+            <span className="text-white/30" aria-hidden="true">·</span>
+            <span className="inline-flex items-center gap-1.5">
+              <span>Built by <span className="font-medium text-white">Acheev</span></span>
+              <span className="text-white/30" aria-hidden="true">·</span>
+              <a
+                href="https://github.com/Acheev-D"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#91C8F5] hover:text-white hover:underline transition-colors"
+              >
+                GitHub
+              </a>
+              <span className="text-white/30" aria-hidden="true">·</span>
+              <a
+                href="https://x.com/Acheev_D"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#91C8F5] hover:text-white hover:underline transition-colors"
+              >
+                X
+              </a>
+            </span>
+          </div>
         </div>
       </footer>
     )
@@ -107,6 +131,27 @@ export function SiteFooter({ compact = false }: SiteFooterProps) {
           <p className="font-medium text-white">
             Built during 24 hours of ideas, creativity and innovation.
           </p>
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <span>Built by <span className="font-medium text-white">Acheev</span></span>
+            <span className="text-white/30" aria-hidden="true">·</span>
+            <a
+              href="https://github.com/Acheev-D"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#91C8F5] hover:text-white hover:underline transition-colors"
+            >
+              GitHub
+            </a>
+            <span className="text-white/30" aria-hidden="true">·</span>
+            <a
+              href="https://x.com/Acheev_D"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#91C8F5] hover:text-white hover:underline transition-colors"
+            >
+              X
+            </a>
+          </div>
           <p>Copyright © 2026 RESPONDA.</p>
         </div>
       </div>
