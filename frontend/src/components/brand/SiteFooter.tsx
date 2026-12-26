@@ -24,7 +24,7 @@ export function SiteFooter({ compact = false }: SiteFooterProps) {
               Umang Patel &amp; Acheev • VIT Bhopal University • 24-Hour Hackathon • © 2026 RESPONDA
             </span>
             <span className="text-white/30" aria-hidden="true">·</span>
-            <span className="inline-flex items-center gap-1.5">
+            <span className="inline-flex items-center gap-1.5 text-[13px]">
               <span>Built by <span className="font-medium text-white">Acheev</span></span>
               <span className="text-white/30" aria-hidden="true">·</span>
               <a
@@ -131,7 +131,7 @@ export function SiteFooter({ compact = false }: SiteFooterProps) {
           <p className="font-medium text-white">
             Built during 24 hours of ideas, creativity and innovation.
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-2">
+          <div className="flex flex-wrap items-center justify-center gap-2 text-[13px]">
             <span>Built by <span className="font-medium text-white">Acheev</span></span>
             <span className="text-white/30" aria-hidden="true">·</span>
             <a
